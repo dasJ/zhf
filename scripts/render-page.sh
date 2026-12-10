@@ -194,6 +194,8 @@ if ! [[ -f data/staging-history ]]; then
 fi
 lastStagingMerge="$(tail -n1 data/staging-history | cut -d' ' -f1)"
 git --git-dir data/nixpkgs/.git log --reverse "${lastStagingMerge}..origin/master" --grep='^staging-next ' --first-parent --format=%H\ %at >> data/staging-history
+# Run in the foreground: the detached gc spawned by fetch gets killed when the CI job ends
+git --git-dir data/nixpkgs/.git -c gc.autoDetach=false gc --auto --quiet
 stagingMerges=
 while IFS=' ' read -r hash date; do
 	stagingMerges+=", 'staging-${hash}': {"

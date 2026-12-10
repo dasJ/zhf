@@ -25,6 +25,7 @@ def clone_nixpkgs(rev, nixos):
     print(f"Cloning revision {rev} into data/nixpkgs...")
     origin.fetch(refspec=rev)
     repo.git.reset(rev, hard=True)
+    repo.git.clean("-fxd")
     if nixos:
         print("Applying do_not_remove_maintainers.patch to nixos/release-combined.nix...")
         repo.git.apply(f"{owd}/scripts/do_not_remove_maintainers.patch")
